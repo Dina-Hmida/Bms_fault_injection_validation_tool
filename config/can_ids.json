@@ -1,0 +1,44 @@
+
+{
+
+  "CAN_IDS": {
+
+    "BMS_STATUS": 384,
+
+    "BMS_FAULT": 257,
+
+    "BMS_SENSOR": 258,
+
+    "BMS_DIAGNOSTIC": 259,
+
+    "FAULT_INJECTION": 512,
+
+    "VALIDATOR_COMMAND": 768
+
+  },
+
+  "signal_definitions": {
+
+    "384": {
+
+      "name": "BMS_STATUS",
+
+      "signals": [
+
+        {"name": "voltage", "position": 0, "scale": 0.1, "unit": "V"},
+
+        {"name": "temperature", "position": 1, "scale": 1, "unit": "C"},
+
+        {"name": "dtc_flag", "position": 2, "scale": 1},
+
+        {"name": "state", "position": 3, "scale": 1}
+
+      ]
+
+    }
+
+  }
+
+}
+
+

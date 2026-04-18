@@ -1,0 +1,52 @@
+
+
+{
+
+  "bms_parameters": {
+
+    "voltage_min": 3.0,
+
+    "voltage_max": 4.2,
+
+    "temperature_min": -20,
+
+    "temperature_max": 60,
+
+    "current_max": 200,
+
+    "soc_min": 10,
+
+    "soc_max": 100
+
+  },
+
+  "state_machine": {
+
+    "states": ["NORMAL", "FAULT", "SAFE", "RECOVERY"],
+
+    "transitions": {
+
+      "NORMAL_TO_FAULT": "voltage > voltage_max OR temperature > temperature_max",
+
+      "FAULT_TO_SAFE": "auto",
+
+      "SAFE_TO_RECOVERY": "voltage < 4.0 AND temperature < 50",
+
+      "RECOVERY_TO_NORMAL": "auto"
+
+    }
+
+  },
+
+  "can_config": {
+
+    "channel": "vcan0",
+
+    "interface": "socketcan",
+
+    "bitrate": 500000
+
+  }
+
+}
+
