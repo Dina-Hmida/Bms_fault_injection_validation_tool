@@ -1,32 +1,87 @@
 {
+  "version": "2.1",
+  "description": "BMS Fault Injection Scenarios - Phase 3",
+  "author": "Dina Hmida - ENTECOM",
+
   "scenarios": [
+
     {
       "id": "OVERVOLTAGE_001",
-      "name": "Overvoltage Fault",
+      "name": "Overvoltage Fault — Nominal",
       "type": "overvoltage",
+      "severity": "HIGH",
       "parameters": {
-        "target_voltage": 4.5,
+        "voltage": 4.5,
         "duration_ms": 3000
       },
       "expected_response": {
         "state": "FAULT",
-        "dtc_flag": 1,
-        "max_response_time_ms": 200
-      }
+        "dtc_flag": 1
+      },
+      "dbc_signals_to_check": ["voltage", "dtc_flag", "state"]
     },
+
     {
       "id": "OVERTEMP_001",
       "name": "Overtemperature Fault",
       "type": "overtemperature",
+      "severity": "HIGH",
       "parameters": {
-        "temperature_celsius": 75,
+        "temperature": 75,
         "duration_ms": 3000
       },
       "expected_response": {
         "state": "FAULT",
-        "dtc_flag": 2,
-        "max_response_time_ms": 150
-      }
+        "dtc_flag": 2
+      },
+      "dbc_signals_to_check": ["temperature", "dtc_flag", "state"]
+    },
+
+    {
+      "id": "UNDERVOLTAGE_001",
+      "name": "Undervoltage Fault",
+      "type": "undervoltage",
+      "severity": "HIGH",
+      "parameters": {
+        "voltage": 2.5,
+        "duration_ms": 3000
+      },
+      "expected_response": {
+        "state": "FAULT",
+        "dtc_flag": 3
+      },
+      "dbc_signals_to_check": ["voltage", "dtc_flag", "state"]
+    },
+
+    {
+      "id": "SENSOR_CORRUPT_001",
+      "name": "Sensor Corruption — Temperature",
+      "type": "sensor_corruption",
+      "severity": "MEDIUM",
+      "parameters": {
+        "signal": "temperature",
+        "mode": "stuck",
+        "duration_ms": 2000
+      },
+      "expected_response": {
+        "state": "FAULT",
+        "dtc_flag": 2
+      },
+      "dbc_signals_to_check": ["temperature", "dtc_flag"]
+    },
+
+    {
+      "id": "COMM_LOSS_001",
+      "name": "Communication Loss",
+      "type": "communication_loss",
+      "severity": "HIGH",
+      "parameters": {
+        "duration_ms": 3000
+      },
+      "expected_response": {
+        "state": "SAFE"
+      },
+      "dbc_signals_to_check": []
     }
   ]
 }

@@ -46,3 +46,4 @@ class CANInterface:
         if self.bus:
             self.bus.shutdown()
             logger.info("CAN disconnected")
+

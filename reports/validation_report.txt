@@ -1,0 +1,15 @@
+============================================================
+  RAPPORT DE VALIDATION — PHASE 4
+  Date  : 2026-05-06 10:56:26
+  Total : 1  |  PASS : 1  |  FAIL : 0
+  Score : 100%
+============================================================
+
+[PASS] Full Pipeline
+  ✔ Scénario JSON chargé → True
+  ✔ Injection depuis JSON → True
+  ✔ BMS en FAULT → FAULT
+  ✔ CAN data 8 octets (0x100) → True
+  ✔ DBC décodage OK → True
+  ✔ DTC correct → 1
+  ✔ fault_memory mise à jour → True

@@ -1,0 +1,50 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: BMS ECU VALIDATOR
+
+BO_ 256 BMS_STATUS: 8 BMS
+ SG_ voltage        : 0|8@1+ (0.1,0)   [0|5]      "V"     ECU,VALIDATOR
+ SG_ temperature    : 8|8@1+ (1,0)     [-20|100]  "degC"  ECU,VALIDATOR
+ SG_ dtc_flag       : 16|8@1+ (1,0)    [0|255]    ""      ECU,VALIDATOR
+ SG_ state          : 24|8@1+ (1,0)    [0|3]      ""      ECU,VALIDATOR
+ SG_ reserved1      : 32|8@1+ (1,0)    [0|0]      ""      Vector__XXX
+ SG_ reserved2      : 40|8@1+ (1,0)    [0|0]      ""      Vector__XXX
+ SG_ reserved3      : 48|8@1+ (1,0)    [0|0]      ""      Vector__XXX
+ SG_ reserved4      : 56|8@1+ (1,0)    [0|0]      ""      Vector__XXX
+
+BO_ 257 BMS_FAULT: 8 BMS
+ SG_ fault_code      : 0|8@1+  (1,0)    [0|255]    ""    ECU,VALIDATOR
+ SG_ fault_value     : 8|16@1+ (0.1,0)  [0|6553.5] ""    ECU,VALIDATOR
+ SG_ fault_timestamp : 24|32@1+ (1,0)   [0|0]      "ms"  ECU,VALIDATOR
+
+BO_ 258 BMS_SENSOR: 8 BMS
+ SG_ current        : 0|16@1+ (0.1,0)  [0|6553.5] "A"   ECU
+ SG_ soc            : 16|8@1+ (1,0)    [0|100]    "%"   ECU,VALIDATOR
+ SG_ soh            : 24|8@1+ (1,0)    [0|100]    "%"   ECU,VALIDATOR
+
+BO_ 512 FAULT_INJECTION: 8 VALIDATOR
+ SG_ fault_type      : 0|8@1+  (1,0)    [0|255]    ""    BMS
+ SG_ target_value    : 8|16@1+ (0.1,0)  [0|6553.5] ""    BMS
+ SG_ duration_ms     : 24|16@1+ (1,0)   [0|65535]  "ms"  BMS
+
+CM_ BU_ BMS       "Battery Management System Simulator";
+CM_ BU_ ECU       "Electronic Control Unit";
+CM_ BU_ VALIDATOR "Fault Injection Validator Engine";
+
+CM_ BO_ 256       "Main BMS status message. Sent periodically.";
+CM_ BO_ 257       "BMS fault notification.";
+CM_ BO_ 258       "Raw sensor data.";
+CM_ BO_ 512       "Fault injection command.";
+
+CM_ SG_ 256 voltage       "Voltage scaled by 0.1";
+CM_ SG_ 256 temperature   "Temperature in degC";
+CM_ SG_ 256 dtc_flag      "0=None 1=OV 2=OT 3=UV";
+CM_ SG_ 256 state         "0=NORMAL 1=FAULT 2=SAFE 3=RECOVERY";
+
+VAL_ 256 dtc_flag   0 "NO_FAULT" 1 "OVERVOLTAGE" 2 "OVERTEMPERATURE" 3 "UNDERVOLTAGE";
+VAL_ 256 state      0 "NORMAL" 1 "FAULT" 2 "SAFE" 3 "RECOVERY";
+VAL_ 512 fault_type 0 "CLEAR" 1 "OVERVOLTAGE" 2 "OVERTEMPERATURE" 3 "SENSOR_CORRUPTION" 4 "COMM_LOSS";

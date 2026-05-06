@@ -1,0 +1,32 @@
+# ============================================================
+#  BMS Project - Requirements
+#  Author: Dina Hmida - ENTECOM
+#  Phases 1 → 6 (Optimized Version)
+# ============================================================
+
+# ── Phase 1 : CAN Communication ─────────────────────────────
+python-can==4.3.1          # CAN bus (SocketCAN / vcan)
+
+# ── Phase 3 : DBC Interpretation (important) ────────────────
+cantools==39.4.5          # CAN DBC decoding (industrial feature)
+
+# ── Phase 4 : Data Validation & Analysis ────────────────────
+pandas==2.2.2             # Data processing / validation
+numpy==1.26.4             # Numerical operations
+
+# ── Phase 5 : Reporting & Visualization ─────────────────────
+matplotlib==3.8.4         # Graphs & plots
+tabulate==0.9.0           # Clean tables (CLI / reports)
+
+# ── Phase 6 : AI / Anomaly Detection ────────────────────────
+scikit-learn==1.4.2       # Isolation Forest / ML
+scipy==1.13.0             # Scientific computations
+
+# ── Testing (Important for validation) ──────────────────────
+pytest==8.1.1
+pytest-timeout==2.3.1
+
+# ── Optional / Advanced (keep for extension) ────────────────
+loguru==0.7.2             # Advanced logging (optional)           
+# Optional: For better terminal output
+colorama>=0.4.6
